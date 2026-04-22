@@ -3,137 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio 3D | Dev Universe</title>
-    <style>
-        body { margin: 0; overflow: hidden; background: #050505; font-family: 'Inter', sans-serif; }
-        #canvas-container { position: absolute; top: 0; left: 0; outline: none; }
-        
-        .overlay {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: white;
-            text-align: center;
-            pointer-events: none;
-            z-index: 10;
-        }
-
-        h1 {
-            font-size: 5rem;
-            text-transform: uppercase;
-            letter-spacing: 10px;
-            margin: 0;
-            opacity: 0; /* Lo animaremos con Anime.js */
-        }
-
-        .tech-stack {
-            font-size: 1.2rem;
-            color: #00ffcc;
-            margin-top: 10px;
-            opacity: 0;
-        }
-    </style>
+    <title>Master Dev | Portfolio 3D Interactivo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div class="overlay">
-        <h1 class="title">MI PORTAFOLIO</h1>
-        <p class="tech-stack">JS • PYTHON • REACT • THREE.JS</p>
+    <div id="preloader">
+        <div class="loader-text">INICIANDO ENTORNO VIRTUAL... <span id="progress">0%</span></div>
+        <div class="loader-bar"><div id="loader-fill"></div></div>
     </div>
 
-    <canvas id="canvas-container"></canvas>
+    <nav class="hud-nav">
+        <div class="logo">DEV_<span>CORE</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">01. Sobre Mí</a></li>
+            <li><a href="#experience">02. Experiencia</a></li>
+            <li><a href="#projects">03. Proyectos</a></li>
+            <li><a href="#contact">04. Contacto</a></li>
+        </ul>
+        <div class="status">STATUS: <span class="blink">ONLINE</span></div>
+    </nav>
+
+    <div class="scroll-progress-container">
+        <div id="scroll-progress-bar"></div>
+    </div>
+
+    <canvas id="webgl-canvas"></canvas>
+
+    <main>
+        <section id="hero" class="fullscreen">
+            <div class="content-wrapper reveal-zone">
+                <h3 class="mono-text accent">Hola, mi nombre es</h3>
+                <h1 class="mega-title">Tu Nombre.</h1>
+                <h1 class="mega-title subtitle">Construyo experiencias digitales.</h1>
+                <p class="hero-desc">Soy un Ingeniero de Software especializado en crear arquitecturas robustas y experiencias visuales inmersivas en la web usando tecnologías 3D y frameworks modernos.</p>
+                <a href="#projects" class="btn-primary">Explorar Sistema</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="content-wrapper glass-panel reveal-zone">
+                <h2 class="section-title"><span class="mono-text">01.</span> Sobre Mí</h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>Llevo más de 4 años transformando problemas complejos en soluciones elegantes. Mi enfoque combina lógica pura de backend con una obsesión por el rendimiento y la estética en el frontend.</p>
+                        <p>Estas son las tecnologías con las que trabajo en mi día a día:</p>
+                        <ul class="tech-list mono-text">
+                            <li>JavaScript (ES6+)</li>
+                            <li>Three.js / WebGL</li>
+                            <li>React / Next.js</li>
+                            <li>Node.js / Express</li>
+                            <li>Python / Django</li>
+                            <li>Docker / AWS</li>
+                        </ul>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat-box"><h3>+4</h3><p>Años Exp.</p></div>
+                        <div class="stat-box"><h3>+50</h3><p>Repositorios</p></div>
+                        <div class="stat-box"><h3>100%</h3><p>Compromiso</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="content-wrapper reveal-zone">
+                <h2 class="section-title"><span class="mono-text">02.</span> Trayectoria</h2>
+                <div class="timeline">
+                    <div class="timeline-item glass-panel">
+                        <div class="timeline-dot"></div>
+                        <span class="mono-text accent">2024 - Presente</span>
+                        <h3>Senior Frontend Engineer</h3>
+                        <h4>Tech Global Corp</h4>
+                        <p>Lidero el desarrollo de interfaces 3D para visualización de datos masivos. Reducción del tiempo de carga en un 40% mediante optimización de shaders.</p>
+                    </div>
+                    <div class="timeline-item glass-panel">
+                        <div class="timeline-dot"></div>
+                        <span class="mono-text accent">2021 - 2024</span>
+                        <h3>Fullstack Developer</h3>
+                        <h4>Creative Agency</h4>
+                        <p>Desarrollo de e-commerce interactivos y plataformas SaaS utilizando React, Node.js y bases de datos PostgreSQL.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="content-wrapper reveal-zone">
+                <h2 class="section-title"><span class="mono-text">03.</span> Proyectos Destacados</h2>
+                <div class="projects-grid">
+                    <div class="project-card glass-panel">
+                        <div class="project-content">
+                            <span class="mono-text accent">Proyecto Destacado</span>
+                            <h3>Simulador Cuántico 3D</h3>
+                            <p>Una aplicación web interactiva que visualiza estados cuánticos en tiempo real utilizando WebGL y aceleración por GPU.</p>
+                            <ul class="project-tech mono-text">
+                                <li>Three.js</li><li>React</li><li>GLSL</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="#">GitHub</a> <a href="#">Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card glass-panel">
+                        <div class="project-content">
+                            <span class="mono-text accent">Proyecto Destacado</span>
+                            <h3>Neural Dashboard</h3>
+                            <p>Panel de control para monitorizar modelos de IA. Incluye gráficos dinámicos y conexiones por WebSockets.</p>
+                            <ul class="project-tech mono-text">
+                                <li>Vue.js</li><li>Node.js</li><li>Socket.io</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="#">GitHub</a> <a href="#">Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="fullscreen">
+            <div class="content-wrapper glass-panel reveal-zone text-center">
+                <h2 class="section-title"><span class="mono-text">04.</span> ¿Iniciamos un proyecto?</h2>
+                <p style="margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">Mi bandeja de entrada está abierta. Ya sea que tengas una pregunta o simplemente quieras saludar, ¡haré todo lo posible para responderte!</p>
+                <form class="contact-form">
+                    <input type="text" placeholder="Nombre de usuario" required>
+                    <input type="email" placeholder="Email de enlace" required>
+                    <textarea rows="5" placeholder="Cuerpo del mensaje..." required></textarea>
+                    <button type="submit" class="btn-primary">Enviar Transmisión</button>
+                </form>
+            </div>
+        </section>
+    </main>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script>
-    // Configuración Básica
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('#canvas-container'), antialias: true, alpha: true });
-    
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    // Objetos: Crearemos "átomos" de código
-    const geometry = new THREE.IcosahedronGeometry(1, 0);
-    const material = new THREE.MeshStandardMaterial({ color: 0x00ffcc, wireframe: true });
-    
-    const objects = [];
-    for(let i = 0; i < 50; i++) {
-        const mesh = new THREE.Mesh(geometry, material);
-        mesh.position.set((Math.random() - 0.5) * 20, (Math.random() - 0.5) * 20, (Math.random() - 0.5) * 20);
-        mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
-        const scale = Math.random() * 0.5;
-        mesh.scale.set(scale, scale, scale);
-        scene.add(mesh);
-        objects.push(mesh);
-    }
-
-    // Iluminación
-    const light = new THREE.PointLight(0xffffff, 1, 100);
-    light.position.set(10, 10, 10);
-    scene.add(light);
-    scene.add(new THREE.AmbientLight(0x404040));
-
-    camera.position.z = 8;
-
-    // Interactividad: Mouse Move
-    let mouseX = 0;
-    let mouseY = 0;
-    window.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX / window.innerWidth) - 0.5;
-        mouseY = (e.clientY / window.innerHeight) - 0.5;
-    });
-
-    // Animación con Anime.js para la entrada
-    anime({
-        targets: '.title',
-        opacity: [0, 1],
-        translateY: [50, 0],
-        duration: 2000,
-        easing: 'easeOutExpo',
-        delay: 500
-    });
-
-    anime({
-        targets: '.tech-stack',
-        opacity: [0, 1],
-        duration: 1500,
-        easing: 'linear',
-        delay: 1500
-    });
-
-    // Loop de Renderizado
-    function animate() {
-        requestAnimationFrame(animate);
-
-        // Rotación suave de los objetos
-        objects.forEach((obj, i) => {
-            obj.rotation.x += 0.01;
-            obj.rotation.y += 0.005;
-            
-            // Movimiento basado en el mouse
-            obj.position.x += (mouseX * 2 - obj.position.x) * 0.01;
-            obj.position.y += (-mouseY * 2 - obj.position.y) * 0.01;
-        });
-
-        // Movimiento sutil de la cámara
-        camera.position.x += (mouseX * 4 - camera.position.x) * 0.05;
-        camera.position.y += (-mouseY * 4 - camera.position.y) * 0.05;
-        camera.lookAt(scene.position);
-
-        renderer.render(scene, camera);
-    }
-
-    // Ajuste de ventana
-    window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    animate();
-</script>
+    <script src="main.js"></script>
 </body>
 </html>
