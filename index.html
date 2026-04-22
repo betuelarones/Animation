@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio 3D | Dev Universe</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #050505; font-family: 'Inter', sans-serif; }
+        #canvas-container { position: absolute; top: 0; left: 0; outline: none; }
+        
+        .overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 5rem;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin: 0;
+            opacity: 0; /* Lo animaremos con Anime.js */
+        }
+
+        .tech-stack {
+            font-size: 1.2rem;
+            color: #00ffcc;
+            margin-top: 10px;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay">
+        <h1 class="title">MI PORTAFOLIO</h1>
+        <p class="tech-stack">JS • PYTHON • REACT • THREE.JS</p>
+    </div>
+
+    <canvas id="canvas-container"></canvas>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script>
+    // Configuración Básica
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('#canvas-container'), antialias: true, alpha: true });
+    
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // Objetos: Crearemos "átomos" de código
+    const geometry = new THREE.IcosahedronGeometry(1, 0);
+    const material = new THREE.MeshStandardMaterial({ color: 0x00ffcc, wireframe: true });
+    
+    const objects = [];
+    for(let i = 0; i < 50; i++) {
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.position.set((Math.random() - 0.5) * 20, (Math.random() - 0.5) * 20, (Math.random() - 0.5) * 20);
+        mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+        const scale = Math.random() * 0.5;
+        mesh.scale.set(scale, scale, scale);
+        scene.add(mesh);
+        objects.push(mesh);
+    }
+
+    // Iluminación
+    const light = new THREE.PointLight(0xffffff, 1, 100);
+    light.position.set(10, 10, 10);
+    scene.add(light);
+    scene.add(new THREE.AmbientLight(0x404040));
+
+    camera.position.z = 8;
+
+    // Interactividad: Mouse Move
+    let mouseX = 0;
+    let mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) - 0.5;
+        mouseY = (e.clientY / window.innerHeight) - 0.5;
+    });
+
+    // Animación con Anime.js para la entrada
+    anime({
+        targets: '.title',
+        opacity: [0, 1],
+        translateY: [50, 0],
+        duration: 2000,
+        easing: 'easeOutExpo',
+        delay: 500
+    });
+
+    anime({
+        targets: '.tech-stack',
+        opacity: [0, 1],
+        duration: 1500,
+        easing: 'linear',
+        delay: 1500
+    });
+
+    // Loop de Renderizado
+    function animate() {
+        requestAnimationFrame(animate);
+
+        // Rotación suave de los objetos
+        objects.forEach((obj, i) => {
+            obj.rotation.x += 0.01;
+            obj.rotation.y += 0.005;
+            
+            // Movimiento basado en el mouse
+            obj.position.x += (mouseX * 2 - obj.position.x) * 0.01;
+            obj.position.y += (-mouseY * 2 - obj.position.y) * 0.01;
+        });
+
+        // Movimiento sutil de la cámara
+        camera.position.x += (mouseX * 4 - camera.position.x) * 0.05;
+        camera.position.y += (-mouseY * 4 - camera.position.y) * 0.05;
+        camera.lookAt(scene.position);
+
+        renderer.render(scene, camera);
+    }
+
+    // Ajuste de ventana
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    animate();
+</script>
+</body>
+</html>
